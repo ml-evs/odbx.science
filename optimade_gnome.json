@@ -11,20 +11,24 @@
     "base_url": "https://optimade-gnome.odbx.science",
     "implementation": {
         "name": "optimade-python-tools (modified for odbx.science)",
-        "source_url": "https://github.com/ml-evs/odbx.science",
+        "source_url": "https://github.com/Materials-Consortia/optimade-python-tools",
         "maintainer": {"email": "web@odbx.science"},
-        "issue_tracker": "https://github.com/ml-evs/odbx.science/issues",
-        "version": "0.1"
+        "issue_tracker": "https://github.com/Materials-Consortia/optimade-python-tools/issues",
+        "version": "1.0"
     },
     "provider": {
         "name": "Gnome",
-        "description": "An unoffiical OPTIMADE API for the Gnome dataset from Google Deepmind (CC-BY NC). Full terms of use can be found on the project homepage.",
+        "description": "An unofficial OPTIMADE API for the Gnome dataset from Google Deepmind (CC-BY NC). Full terms of use can be found on the project homepage.",
         "prefix": "gnome",
         "homepage": "https://github.com/google-deepmind/materials_discovery"
     },
     "provider_fields": {
         "structures": [
-            "_gnome_material_id", "_gnome_formation_energy_per_atom", "_gnome_decomposition_energy_per_atom", "_gnome_bandgap", "_gnome_space_group_symbol_hermann_mauguin", "_gnome_space_group_it_number",
+		{"name": "_gnome_formation_energy_per_atom", "description": "Formation energy per atom, computed versus elemental references with PBE", "unit": "eV", "type": "float"}, 
+		{"name": "_gnome_decomposition_energy_per_atom", "description": "Decomposition energy in eV per atom, relative to stable phases on the convex hull of known phases(excluding the GNome dataset).", "type": "float", "unit": "eV"}, 
+		{"name": "_gnome_bandgap", "description": "The band gap computed with PBE in eV", "unit": "eV", "type": "float"},
+		{"name": "_gnome_space_group_symbol_hermann_mauguin", "description": "The HM symbol of the space group of the structure", "type": "string"},
+		{"name": "_gnome_space_group_it_number", "description": "The IT number of the space group of the structure", "type": "integer"}
         ]
     }
 }

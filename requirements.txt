@@ -1,7 +1,9 @@
 optimade[server]==1.1.5
 uvicorn[standard]
+matador-db==0.11.2
 # git+https://github.com/ml-evs/matador@7b4e2a0fae2d96946af466c048fa5f7622607ea2
 numpy
+pymongo <= 4.10
 gunicorn>=20.0.4
 aiofiles>=0.4.0
 Jinja2

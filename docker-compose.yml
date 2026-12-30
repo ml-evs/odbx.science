@@ -106,8 +106,8 @@ services:
       - ./results:/app/results
     environment:
       RESULTS_PATH: /app/results/results.csv
-    ports:
-      - '8050:8050'
+    expose:
+      - '8050'
     networks:
       - nginx
 

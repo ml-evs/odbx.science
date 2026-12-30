@@ -24,7 +24,7 @@ async def homepage(request):
         "odbx_about": ABOUT["about"],
         "example_queries": example_queries,
     }
-    return TEMPLATES.TemplateResponse("search.html", context)
+    return TEMPLATES.TemplateResponse(request, "search.html", context)
 
 
 router = Router(routes=[Route("/", endpoint=homepage)])

@@ -1,9 +1,9 @@
-FROM ghcr.io/materials-consortia/optimade:1.1.5
+FROM ghcr.io/materials-consortia/optimade:1.5.0
 WORKDIR /app
 # copy configs and startup scripts
 COPY optimade_index_config.json odbx_index_links.json README.md ./
 COPY scripts/start_index_server.sh ./run.sh
-RUN pip install gunicorn>=20
+RUN uv pip install --python /opt/.venv/bin/python "gunicorn>=23"
 
 # run web server
 ENV MAIN="main_index"

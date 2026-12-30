@@ -1,9 +1,10 @@
-FROM python:3.9.6
+FROM python:3.12.16-slim
 
 WORKDIR /app
 
 COPY ./optimade-misc-datasets /app
-RUN pip install -r requirements.txt
+RUN pip install -r requirements.txt \
+    && pip install --upgrade "gunicorn>=23" "pymongo<4.11"
 
 ENV PYTHONPATH "/app/optimade_misc_datasets"
 

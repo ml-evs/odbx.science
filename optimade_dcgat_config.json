@@ -20,7 +20,7 @@
     "provider_fields": {
         "structures": [
             "xc_functional",
-            "energy",
+            "energy"
         ]
-    },
+    }
 }

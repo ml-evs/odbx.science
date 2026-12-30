@@ -62,7 +62,6 @@ def get_structures(request: Request, params: EntryListingQueryParams = Depends()
     try:
         response = get_entries(
             collection=structures_coll,
-            response=StructureResponseMany,
             request=request,
             params=params,
         )
@@ -116,7 +115,6 @@ def get_single_structure(
         entry_id=entry_id,
         request=request,
         params=params,
-        response=StructureResponseOne,
     )
 
     context = {"request": request, "entry_id": entry_id}
@@ -163,7 +161,6 @@ def get_single_cif(
         entry_id=entry_id,
         request=request,
         params=params,
-        response=StructureResponseOne,
     )
 
     adapter = Structure(response.data.dict())

@@ -5,7 +5,7 @@
     "links_collection": "links",
     "index_links_path": "./odbx_index_links.json",
     "page_limit": 10,
-    "default_db": "odbx",
+    "default_db": "odbx_index",
     "base_url": "https://optimade-index.odbx.science",
     "validate_api_response": false,
     "implementation": {

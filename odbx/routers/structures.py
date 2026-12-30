@@ -3,7 +3,7 @@
 from typing import Union
 
 from pymongo import IndexModel
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from starlette.requests import Request
 from starlette.responses import StreamingResponse
 
@@ -13,7 +13,6 @@ from optimade.models import (
     StructureResponseOne,
     StructureResponseMany,
 )
-from optimade.models.jsonapi import Response
 from optimade.server.config import CONFIG
 from optimade.server.query_params import SingleEntryQueryParams, EntryListingQueryParams
 from optimade.server.routers.utils import get_single_entry, get_entries
@@ -62,7 +61,6 @@ def get_structures(request: Request, params: EntryListingQueryParams = Depends()
     try:
         response = get_entries(
             collection=structures_coll,
-            response=StructureResponseMany,
             request=request,
             params=params,
         )
@@ -70,7 +68,7 @@ def get_structures(request: Request, params: EntryListingQueryParams = Depends()
     except Exception as exc:
         context.update(query_error=exc, query_str=str(request.url).split("filter=")[-1])
 
-        return TEMPLATES.TemplateResponse("error.html", context)
+        return TEMPLATES.TemplateResponse(request, "error.html", context)
 
     if isinstance(response, dict):
         context.update(query=response.get("meta", {}).query.representation)
@@ -85,7 +83,7 @@ def get_structures(request: Request, params: EntryListingQueryParams = Depends()
         data = response.data
 
     if data_returned < 1:
-        return TEMPLATES.TemplateResponse("no_structures_found.html", context)
+        return TEMPLATES.TemplateResponse(request, "no_structures_found.html", context)
 
     context.update(
         {
@@ -98,7 +96,7 @@ def get_structures(request: Request, params: EntryListingQueryParams = Depends()
         }
     )
 
-    return TEMPLATES.TemplateResponse("structures.html", context)
+    return TEMPLATES.TemplateResponse(request, "structures.html", context)
 
 
 @router.get(
@@ -116,16 +114,19 @@ def get_single_structure(
         entry_id=entry_id,
         request=request,
         params=params,
-        response=StructureResponseOne,
     )
 
     context = {"request": request, "entry_id": entry_id}
 
-    if isinstance(response, dict):
-        response = Response(**response)
+    if not response["data"]:
+        return TEMPLATES.TemplateResponse(
+            request, "structure_not_found.html", context, status_code=404
+        )
+
+    structure = StructureResource(**response["data"])
 
     stoichiometry = get_stoich_from_formula(
-        response.data.attributes.chemical_formula_descriptive
+        structure.attributes.chemical_formula_descriptive
     )
     for ind, (elem, num) in enumerate(stoichiometry):
         if num - int(num) > 1e-5:
@@ -137,14 +138,14 @@ def get_single_structure(
             "odbx_title": "odbx",
             "odbx_blurb": "the open database of xtals",
             "odbx_about": 'odbx is a public database of crystal structures from the group of <a href="https://ajm143.github.io">Dr Andrew Morris</a> at the University of Birmingham.',
-            "odbx_cif_string": optimade_to_basic_cif(response.data),
-            "structure_info": dict(response),
+            "odbx_cif_string": optimade_to_basic_cif(structure),
+            "structure_info": response,
             "cif_link": str(request.url).replace("structures/", "cif/"),
             "stoichiometry": stoichiometry,
         }
     )
 
-    return TEMPLATES.TemplateResponse("structure.html", context)
+    return TEMPLATES.TemplateResponse(request, "structure.html", context)
 
 
 @router.get(
@@ -163,10 +164,12 @@ def get_single_cif(
         entry_id=entry_id,
         request=request,
         params=params,
-        response=StructureResponseOne,
     )
 
-    adapter = Structure(response.data.dict())
+    if not response["data"]:
+        raise HTTPException(status_code=404, detail="Structure not found")
+
+    adapter = Structure(response["data"])
     filename = entry_id.replace("/", "_") + ".cif"
     headers = {
         "Content-Type": "text/plain",

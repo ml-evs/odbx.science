@@ -71,7 +71,7 @@ def get_structures(request: Request, params: EntryListingQueryParams = Depends()
         context.update(query_error=exc, query_str=str(request.url).split("filter=")[-1])
 
         return TEMPLATES.TemplateResponse("error.html", context)
-    
+
     if isinstance(response, dict):
         context.update(query=response.get("meta", {}).query.representation)
     else:

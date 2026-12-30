@@ -35,9 +35,7 @@ class MatadorSpaceGroup(BaseModel):
         ..., description="""The symmetry tolerance used to compute the space group."""
     )
 
-    number: int = Field(
-        None, description="""The ITA space group number from 1-230."""
-    )
+    number: int = Field(None, description="""The ITA space group number from 1-230.""")
 
 
 class MatadorStructureResourceAttributes(StructureResourceAttributes):

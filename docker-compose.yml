@@ -67,7 +67,7 @@ services:
       - ./logs:/app/logs/
     networks:
       - nginx
-  
+
   odbx_rest_misc:
     restart: always
     build:
@@ -96,7 +96,7 @@ services:
       - ./logs:/app/logs/
     networks:
       - nginx
-  
+
   tmdne:
     restart: always
     build:
